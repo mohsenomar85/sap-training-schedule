@@ -259,22 +259,21 @@ html[lang="ar"] .pn b{line-height:1.5}
 
 /* ---------- dock (phones, module view) and top button ---------- */
 .dock{display:none}
-.topfab{position:fixed;inset-inline-end:18px;bottom:18px;z-index:25;background:var(--ink);color:var(--paper);border:0;border-radius:999px;
-  padding:11px 16px;font-weight:700;font-size:14.5px;box-shadow:0 4px 16px rgba(0,0,0,.3);opacity:0;visibility:hidden;transform:translateY(8px);
+.topfab{position:fixed;inset-inline-end:16px;bottom:18px;z-index:24;background:var(--ink);color:var(--paper);border:2px solid var(--paper);border-radius:50%;
+  width:46px;height:46px;padding:0;display:flex;align-items:center;justify-content:center;box-shadow:0 4px 16px rgba(0,0,0,.35);opacity:0;visibility:hidden;transform:translateY(8px);
   transition:opacity .2s,transform .2s,visibility .2s}
 .topfab.show{opacity:1;visibility:visible;transform:none}
 html:not(.js) .topfab{display:none}
 @media (max-width:999px){
   html.js .dock{display:grid}
-  html.js .topfab{display:none}
+  html.js .topfab{bottom:calc(var(--dock-h) + 14px + env(safe-area-inset-bottom))}
   html.js main{padding-bottom:calc(var(--dock-h) + env(safe-area-inset-bottom))}
   .bar-meta,html.js .menu-btn,html.js .bar-agenda{display:none}
-  body[data-view="agenda"] .dock{grid-template-columns:repeat(3,1fr)}
-  body[data-view="agenda"] #dockPrev,body[data-view="agenda"] #dockNext{display:none}
-  .dock{position:fixed;left:0;right:0;bottom:0;z-index:25;grid-template-columns:repeat(5,1fr);background:var(--bar);color:var(--bar-ink);
+
+  .dock{position:fixed;left:0;right:0;bottom:0;z-index:25;grid-template-columns:repeat(2,1fr);background:var(--bar);color:var(--bar-ink);
     padding-bottom:env(safe-area-inset-bottom);border-top:1px solid #333}
   .dock a,.dock button{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;height:var(--dock-h);
-    background:transparent;border:0;color:inherit;text-decoration:none;font-weight:700;font-size:13px;line-height:1.3;min-width:0;padding:0 2px}
+    background:transparent;border:0;color:inherit;text-decoration:none;font-weight:700;font-size:13.5px;line-height:1.3;min-width:0;padding:0 2px}
   .dock a+a,.dock a+button,.dock button+a,.dock button+button{border-inline-start:1px solid #333}
   .dock [aria-current="page"],.dock [aria-expanded="true"]{box-shadow:inset 0 3px 0 #fff}
   .dock .g{font-size:18px;line-height:1;min-height:18px;display:flex;align-items:center}
@@ -747,14 +746,11 @@ html:not(.js) .topfab{display:none}
 </main>
 </div>
 
-<div class="dock" id="dock" role="navigation" data-al-en="Quick navigation" data-al-ar="تنقل سريع" aria-label="Quick navigation">
-  <a id="dockPrev" href="#agenda"><span class="g arr" dir="ltr" aria-hidden="true">‹</span><span class="en" lang="en" dir="ltr">Previous</span><span class="ar" lang="ar" dir="rtl">السابق</span></a>
+<div class="dock" id="dock" role="navigation" data-al-en="Main navigation" data-al-ar="التنقل الرئيسي" aria-label="Main navigation">
   <a id="dockAgenda" href="#agenda" data-nav="agenda"><span class="g" aria-hidden="true"><svg class="hm-i" viewBox="0 0 16 16" width="15" height="15" aria-hidden="true"><path d="M8 1.6 1.5 7.2v7.2h4.4v-4.2h4.2v4.2h4.4V7.2Z" fill="currentColor"/></svg></span><span class="en" lang="en" dir="ltr">Home</span><span class="ar" lang="ar" dir="rtl">الرئيسية</span></a>
   <button type="button" id="dockMenu" aria-expanded="false" aria-controls="nav"><span class="g" aria-hidden="true">≡</span><span class="en" lang="en" dir="ltr">Modules</span><span class="ar" lang="ar" dir="rtl">الوحدات</span></button>
-  <button type="button" id="dockTop"><span class="g" aria-hidden="true">↑</span><span class="en" lang="en" dir="ltr">Top</span><span class="ar" lang="ar" dir="rtl">الأعلى</span></button>
-  <a id="dockNext" href="#agenda"><span class="g arr" dir="ltr" aria-hidden="true">›</span><span class="en" lang="en" dir="ltr">Next</span><span class="ar" lang="ar" dir="rtl">التالي</span></a>
 </div>
-<button type="button" class="topfab" id="topFab"><span class="en" lang="en" dir="ltr">↑ Top</span><span class="ar" lang="ar" dir="rtl">↑ الأعلى</span></button>
+<button type="button" class="topfab" id="topFab" data-al-en="Back to top" data-al-ar="العودة إلى الأعلى" aria-label="Back to top"><svg viewBox="0 0 16 16" width="18" height="18" aria-hidden="true"><path d="M8 13V3.500M3.500 7.500 8 3l4.500 4.500" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
 
 <script>
 (function(){
@@ -764,7 +760,6 @@ html:not(.js) .topfab{display:none}
   var mods=ids.filter(function(i){return i!=='agenda'});
   var navLinks=[].slice.call(doc.querySelectorAll('[data-nav]'));
   var barCount=doc.getElementById('barCount');
-  var prev=doc.getElementById('dockPrev'), next=doc.getElementById('dockNext');
   var menuBtn=doc.getElementById('menuBtn'), dockMenu=doc.getElementById('dockMenu'), topFab=doc.getElementById('topFab'), langBtn=doc.getElementById('langBtn');
   var reduce=window.matchMedia&&matchMedia('(prefers-reduced-motion:reduce)').matches;
   var shown=null, lang=root.lang==='ar'?'ar':'en', agendaY=0, wantY=0, last='';
@@ -788,10 +783,6 @@ html:not(.js) .topfab{display:none}
   }
   function fromHash(){var h=(location.hash||'').replace(/^#/,'');return ids.indexOf(h)>-1?h:'agenda'}
   function pad(n){return (n<10?'0':'')+n}
-  function setEnd(a,id){
-    if(id){a.setAttribute('href','#'+id);a.removeAttribute('aria-disabled');a.removeAttribute('tabindex')}
-    else{a.setAttribute('href','#agenda');a.setAttribute('aria-disabled','true');a.setAttribute('tabindex','-1')}
-  }
   function toTop(smooth){try{window.scrollTo({top:0,behavior:(smooth&&!reduce)?'smooth':'auto'})}catch(e){window.scrollTo(0,0)}}
   function opener(){return menuBtn.offsetParent?menuBtn:dockMenu}
   function closeNav(){body.classList.remove('nav-open');menuBtn.setAttribute('aria-expanded','false');dockMenu.setAttribute('aria-expanded','false')}
@@ -808,7 +799,6 @@ html:not(.js) .topfab{display:none}
     var i=mods.indexOf(id);
     body.setAttribute('data-view',i>-1?'module':'agenda');
     barCount.textContent=i>-1?pad(i+1)+' / '+mods.length:'';
-    setEnd(prev,i>0?mods[i-1]:null); setEnd(next,(i>-1&&i<mods.length-1)?mods[i+1]:null);
     navLinks.forEach(function(a){
       if(a.getAttribute('data-nav')===id){a.setAttribute('aria-current','page');
         if(changed&&a.scrollIntoView&&window.innerWidth>=1000)a.scrollIntoView({block:'nearest'})}
@@ -831,9 +821,8 @@ html:not(.js) .topfab{display:none}
   menuBtn.addEventListener('click',toggleNav); dockMenu.addEventListener('click',toggleNav);
   doc.getElementById('navClose').addEventListener('click',function(){closeNav();opener().focus()});
   doc.getElementById('scrim').addEventListener('click',closeNav);
-  doc.getElementById('dockTop').addEventListener('click',function(){toTop(true)});
   topFab.addEventListener('click',function(){toTop(true)});
-  window.addEventListener('scroll',function(){topFab.classList.toggle('show',(window.scrollY||root.scrollTop)>500)},{passive:true});
+  window.addEventListener('scroll',function(){topFab.classList.toggle('show',(window.scrollY||root.scrollTop)>300)},{passive:true});
   doc.addEventListener('keydown',function(e){
     if(e.key==='Escape'){if(body.classList.contains('nav-open')){closeNav();opener().focus()}return}
     var t=e.target; if(t&&/^(INPUT|TEXTAREA|SELECT)$/.test(t.tagName))return;
