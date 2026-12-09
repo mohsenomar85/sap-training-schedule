@@ -904,14 +904,15 @@ html:not(.js) .topfab{display:none}
     quick.innerHTML=h; quick.hidden=!h;
   }
 
-  /* share: only where the page has a real public address of its own */
-  var canShare=/(^|\.)github\.io$/.test(location.hostname);
-  function shareUrl(id){return location.origin+location.pathname+(id==='agenda'?'':'#'+id)}
+  /* share: the GitHub copy shares its own address, the Claude copy shares its public link */
+  var onGitHub=/(^|\.)github\.io$/.test(location.hostname);
+  var BASE=onGitHub?location.origin+location.pathname:'https://claude.ai/artifact/QXwfoQiDG6W8FgMv7wdTqm';
+  function shareUrl(id){return BASE+(id==='agenda'?'':'#'+id)}
   function shareText(id){var t;
     if(id==='agenda')t=lang==='ar'?'جدول تدريب SAP · ديسمبر 2026':'SAP Training Schedule · December 2026';
     else{var s=doc.getElementById(id);t=s.querySelector('h1 .'+lang).textContent+' – '+s.querySelector('.sub .'+lang).textContent}
     return t+'\n'+shareUrl(id)}
-  if(canShare)[].forEach.call(doc.querySelectorAll('.share'),function(p){p.hidden=false});
+  [].forEach.call(doc.querySelectorAll('.share'),function(p){p.hidden=false});
   doc.addEventListener('click',function(e){
     var w=e.target.closest?e.target.closest('.wa'):null;
     if(w){w.href='https://wa.me/?text='+encodeURIComponent(shareText(w.parentNode.getAttribute('data-share')));return}
