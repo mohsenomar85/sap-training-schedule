@@ -85,7 +85,7 @@ html:not(.js) .menu-btn,html:not(.js) .lang-btn{display:none}
 .shell{display:block}
 main{display:block;min-width:0}
 .side{background:var(--paper);color:var(--ink)}
-.side-head{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:14px 16px;
+.side-head{position:sticky;top:0;z-index:2;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:14px 16px;
   background:var(--bar);color:var(--bar-ink);font-weight:700}
 .side-head button{background:transparent;border:1.5px solid #fff;color:#fff;border-radius:3px;padding:5px 12px;font-weight:700;font-size:14px}
 .side-home{display:flex;align-items:center;gap:10px;padding:14px 16px;font-weight:900;text-decoration:none;border-bottom:1px solid var(--line);border-inline-start:4px solid transparent}
@@ -293,23 +293,17 @@ html:not(.js) .topfab{display:none}
   .menu-btn .mt{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
 }
 
-/* ---------- desktop: one layout on every page (bar, module rail, content column) ---------- */
+/* ---------- desktop: one centred column on every page; modules open from the top-bar menu ---------- */
 .home-crumb{display:none}
 @media (min-width:1000px){
-  .menu-btn{display:none}
-  html.js .shell{display:grid;grid-template-columns:320px minmax(0,1fr);align-items:start}
-  html.js body[data-view] .side{position:sticky;top:var(--bar-h);bottom:auto;inset-inline-start:auto;width:auto;height:calc(100vh - var(--bar-h));
-    transform:none;visibility:visible;box-shadow:none;border-inline-end:1px solid var(--line);z-index:1;transition:none}
-  .side-head{display:none}
-  .scrim{display:none}
   html.js .hero{display:none}
-  .side-home{position:sticky;top:0;z-index:1;background:var(--paper)}
-  .side-home[aria-current="page"]{background:var(--band)}
   .wrap,.module{padding:36px 40px 96px;margin:0 auto}
   html.js .home-crumb{display:flex}
   html.js .agenda-title{font-size:38px;line-height:1.12;letter-spacing:-.01em}
   html[lang="ar"].js .agenda-title{line-height:1.35}
   html.js .hint{font-size:clamp(17px,2.8vw,20px);font-weight:700;color:var(--ink);margin-top:6px}
+  html.js .side{width:380px;inset-inline-start:auto;inset-inline-end:0;transform:translateX(102%)}
+  html.js[dir="rtl"] .side{transform:translateX(-102%)}
 }
 </style>
 </head>
@@ -807,7 +801,7 @@ html:not(.js) .topfab{display:none}
     body.setAttribute('data-view',i>-1?'module':'agenda');
     navLinks.forEach(function(a){
       if(a.getAttribute('data-nav')===id){a.setAttribute('aria-current','page');
-        if(changed&&a.scrollIntoView&&window.innerWidth>=1000)a.scrollIntoView({block:'nearest'})}
+}
       else a.removeAttribute('aria-current')});
     closeNav(); wantY=y; window.scrollTo(0,y); onScroll(); titleSync();
     if(i>-1&&changed){last=id;try{localStorage.setItem('sap-training-last',id)}catch(e){} renderQuick()}
