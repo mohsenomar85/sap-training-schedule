@@ -139,6 +139,7 @@ html[lang="ar"] .eut{display:none}
 .finder-foot .count-line{margin:0;font-weight:700;color:var(--ink)}
 #reset{background:var(--ink);color:var(--paper);border:0;border-radius:3px;min-height:40px;padding:6px 14px;font-weight:700;font-size:14.5px}
 #reset[hidden]{display:none}
+.pick select.on{border:2.5px solid var(--ink);font-weight:700;background:var(--band)}
 .finder-foot{scroll-margin-top:calc(var(--bar-h) + 10px)}
 .finder-foot.on .count-line{background:var(--ink);color:var(--paper);padding:8px 12px;border-radius:3px;font-size:16px}
 .finder-foot.on #reset{background:var(--paper);color:var(--ink);border:1.5px solid var(--ink)}
@@ -891,13 +892,13 @@ html:not(.js) .topfab{display:none}
     empty.hidden=n>0;
     count.textContent=(term||city||dept||brand)?S[lang].some(n,rows.length):S[lang].all(rows.length);
     resetBtn.hidden=!(term||city||dept||brand); count.parentNode.classList.toggle('on',!!(term||city||dept||brand));
+    [deptSel,brandSel,citySel].forEach(function(s){s.classList.toggle('on',!!s.value)});
     try{localStorage.setItem('sap-training-filter',JSON.stringify({d:dept,c:city,b:brand}))}catch(e){}
   }
   q.addEventListener('input',filter);
   var foot=doc.querySelector('.finder-foot');
   function picked(){filter();
-    foot.classList.remove('flash'); void foot.offsetWidth; foot.classList.add('flash');
-    try{foot.scrollIntoView({block:'start',behavior:reduce?'auto':'smooth'})}catch(e){foot.scrollIntoView()}}
+    foot.classList.remove('flash'); void foot.offsetWidth; foot.classList.add('flash')}
   deptSel.addEventListener('change',picked); citySel.addEventListener('change',picked); brandSel.addEventListener('change',picked);
   function resetAll(){q.value='';deptSel.value='';citySel.value='';brandSel.value='';filter()}
   resetBtn.addEventListener('click',resetAll);
