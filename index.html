@@ -139,6 +139,11 @@ html[lang="ar"] .eut{display:none}
 .finder-foot .count-line{margin:0;font-weight:700;color:var(--ink)}
 #reset{background:var(--ink);color:var(--paper);border:0;border-radius:3px;min-height:40px;padding:6px 14px;font-weight:700;font-size:14.5px}
 #reset[hidden]{display:none}
+.finder-foot{scroll-margin-top:calc(var(--bar-h) + 10px)}
+.finder-foot.on .count-line{background:var(--ink);color:var(--paper);padding:8px 12px;border-radius:3px;font-size:16px}
+.finder-foot.on #reset{background:var(--paper);color:var(--ink);border:1.5px solid var(--ink)}
+@keyframes flash{0%{transform:scale(1)}35%{transform:scale(1.05)}100%{transform:scale(1)}}
+.finder-foot.flash .count-line{animation:flash .5s ease}
 .search{flex:1 1 240px;min-width:0;position:relative}
 .search input{width:100%;min-height:48px;font:inherit;color:var(--ink);background:var(--paper);border:1.5px solid var(--rule);border-radius:3px;padding:10px 12px}
 .search input::placeholder{color:var(--muted)}
@@ -885,11 +890,15 @@ html:not(.js) .topfab{display:none}
     });
     empty.hidden=n>0;
     count.textContent=(term||city||dept||brand)?S[lang].some(n,rows.length):S[lang].all(rows.length);
-    resetBtn.hidden=!(term||city||dept||brand);
+    resetBtn.hidden=!(term||city||dept||brand); count.parentNode.classList.toggle('on',!!(term||city||dept||brand));
     try{localStorage.setItem('sap-training-filter',JSON.stringify({d:dept,c:city,b:brand}))}catch(e){}
   }
   q.addEventListener('input',filter);
-  deptSel.addEventListener('change',filter); citySel.addEventListener('change',filter); brandSel.addEventListener('change',filter);
+  var foot=doc.querySelector('.finder-foot');
+  function picked(){filter();
+    foot.classList.remove('flash'); void foot.offsetWidth; foot.classList.add('flash');
+    try{foot.scrollIntoView({block:'start',behavior:reduce?'auto':'smooth'})}catch(e){foot.scrollIntoView()}}
+  deptSel.addEventListener('change',picked); citySel.addEventListener('change',picked); brandSel.addEventListener('change',picked);
   function resetAll(){q.value='';deptSel.value='';citySel.value='';brandSel.value='';filter()}
   resetBtn.addEventListener('click',resetAll);
   doc.getElementById('clear').addEventListener('click',resetAll);
